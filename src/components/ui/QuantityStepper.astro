@@ -1,0 +1,14 @@
+---
+import { QuantityStepper as ReactQuantityStepper } from "./react/QuantityStepper";
+
+interface Props {
+  value?: number;
+  min?: number;
+  max?: number;
+  class?: string;
+}
+
+const { value = 1, min = 1, max = 99, class: className } = Astro.props;
+---
+
+<ReactQuantityStepper value={value} min={min} max={max} className={className} />

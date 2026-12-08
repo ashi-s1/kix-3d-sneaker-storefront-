@@ -1,0 +1,315 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/site.css";
+import BrandMark from "../components/ui/BrandMark.astro";
+import Button from "../components/ui/Button.astro";
+import IconButton from "../components/ui/IconButton.astro";
+import Badge from "../components/ui/Badge.astro";
+import Icon from "../components/ui/Icon.astro";
+import ProductCard from "../components/ui/ProductCard.astro";
+import {
+  InteractiveInputFields,
+  InteractiveCategoryPills,
+  InteractiveThumbnails,
+  InteractiveSelectors,
+} from "../components/design-system/InteractivePreviews";
+import type { IconName } from "../components/ui/react/Icon";
+
+const brandColors = [
+  { name: "Primary", hex: "#E10600", bordered: false },
+  { name: "Black", hex: "#111111", bordered: false },
+  { name: "Background", hex: "#F7F1E9", bordered: true },
+  { name: "Surface", hex: "#EDE3DB", bordered: true },
+  { name: "Text Secondary", hex: "#6B7280", bordered: false },
+  { name: "Success", hex: "#2F6B3A", bordered: false },
+  { name: "Warning", hex: "#F6A21A", bordered: false },
+  { name: "Info", hex: "#2563EB", bordered: false },
+  { name: "Sale", hex: "#FF6B6B", bordered: false },
+  { name: "Border", hex: "#E5E7EB", bordered: true },
+];
+
+const typeScale = [
+  { label: "Display", size: "56/64" },
+  { label: "H1", size: "40/48" },
+  { label: "H2", size: "32/40" },
+  { label: "H3", size: "24/32" },
+  { label: "Body", size: "16/24" },
+  { label: "Small", size: "14/20" },
+  { label: "Caption", size: "12/16" },
+];
+
+const productVariations = [
+  {
+    title: "KIX COURT 1 RETRO",
+    price: "$229",
+    tileTone: "stone" as const,
+    imageSrc: "/images/design-system/sport-right.png",
+    imageAlt: "Kix Court 1 Retro sneaker",
+    rating: 5,
+  },
+  {
+    title: "KIX AERO 1 HIGH",
+    price: "$89",
+    tileTone: "mint" as const,
+    imageSrc: "/images/design-system/sport-right.png",
+    imageAlt: "Kix Aero 1 High sneaker",
+    rating: 4.5,
+  },
+  {
+    title: "KIX STREET LOW",
+    price: "$229",
+    tileTone: "peach" as const,
+    badgeText: "NEW",
+    badgeVariant: "solid-primary" as const,
+    imageSrc: "/images/design-system/sport-right.png",
+    imageAlt: "Kix Street Low sneaker",
+    rating: 5,
+  },
+  {
+    title: "KIX RUNNER II",
+    price: "$309",
+    originalPrice: "$369",
+    tileTone: "blush" as const,
+    badgeText: "16% OFF",
+    badgeVariant: "solid-sale" as const,
+    imageSrc: "/images/design-system/sport-right.png",
+    imageAlt: "Kix Runner II sneaker",
+    rating: 4.5,
+  },
+];
+
+const thumbnailViews = [
+  { label: "Side", src: "/images/design-system/sport-right.png", alt: "Side view" },
+  { label: "Front", src: "/images/design-system/sport-right.png", alt: "Front view" },
+  { label: "Back", src: "/images/design-system/sport-right.png", alt: "Back view" },
+  { label: "Top", src: "/images/design-system/sport-right.png", alt: "Top view" },
+  { label: "Bottom", src: "/images/design-system/sport-right.png", alt: "Bottom view" },
+  { label: "3D View", src: "/images/design-system/sport-right.png", alt: "3D view" },
+];
+
+const iconGallery: IconName[] = [
+  "search",
+  "user",
+  "bag",
+  "heart",
+  "menu",
+  "grid",
+  "chevron-left",
+  "chevron-right",
+  "chevron-up",
+  "chevron-down",
+  "plus",
+  "minus",
+  "close",
+  "share",
+  "lock",
+  "truck",
+  "shield",
+  "refresh",
+  "gift",
+  "star",
+];
+---
+
+<Layout title="Kix — Design System">
+  <main class="ds-page">
+    <div class="ds-shell">
+      <!-- Row 1: Brand Colors, Typography, Buttons, Input Fields -->
+      <div class="ds-row ds-row--top">
+        <!-- 1. Brand Colors -->
+        <section class="ds-card">
+          <h2 class="ds-card-title">Brand Colors</h2>
+          <p class="ds-card-subtitle">Core palette and semantic colors used across the app.</p>
+          <div class="ds-swatches-grid">
+            {
+              brandColors.map((swatch) => (
+                <div class="ds-swatch-item">
+                  <div
+                    class="ds-swatch-circle"
+                    style={`background-color: ${swatch.hex}; ${swatch.bordered ? "border: 1px solid #E5E7EB;" : ""}`}
+                  />
+                  <span class="ds-swatch-name">{swatch.name}</span>
+                  <span class="ds-swatch-hex">{swatch.hex}</span>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- 2. Typography -->
+        <section class="ds-card">
+          <h2 class="ds-card-title">Typography</h2>
+          <p class="ds-card-subtitle">Clean, bold and minimal type scale.</p>
+          <div class="ds-type-split">
+            <div>
+              <div class="ds-type-aa">Aa</div>
+              <div class="ds-type-font-name">Helvetica Now</div>
+            </div>
+            <div class="ds-type-scale-list">
+              {
+                typeScale.map((row) => (
+                  <div class="ds-type-scale-row">
+                    <span class="ds-type-scale-label">{row.label}</span>
+                    <span class="ds-type-scale-size">{row.size}</span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div class="ds-type-sample">
+            <p class="m-0 text-[18px] leading-[24px] font-bold text-[#111111]">New Release</p>
+            <p class="m-0 text-[15px] leading-[20px] font-bold text-[#111111]">Kix Court 1 Retro</p>
+            <p class="m-0 text-[13px] leading-[18px] text-[#6B7280]">
+              Timeless style. Reimagined for today.
+            </p>
+            <p class="m-0 mt-1 text-[12px] leading-[17px] text-[#6B7280]">
+              A modern classic with heritage details and premium materials.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. Buttons -->
+        <section class="ds-card">
+          <h2 class="ds-card-title">Buttons</h2>
+          <p class="ds-card-subtitle">Primary, secondary and icon buttons.</p>
+          <div class="ds-stack-12">
+            <Button variant="primary" leftIcon="bag" rightIcon="chevron-right">
+              Add to Cart
+            </Button>
+            <Button variant="secondary" rightIcon="chevron-right">
+              Shop Now
+            </Button>
+            <div class="ds-grid-4">
+              <IconButton icon="heart" label="Favorite" variant="outline" />
+              <IconButton icon="share" label="Share" variant="outline" />
+              <IconButton icon="bookmark" label="Save" variant="outline" />
+              <IconButton icon="bag" label="Cart" variant="solid" />
+            </div>
+            <div class="ds-grid-4">
+              <Button variant="chip-default">Default</Button>
+              <Button variant="chip-hover">Hover</Button>
+              <Button variant="chip-pressed">Pressed</Button>
+              <Button variant="chip-disabled" disabled>Disabled</Button>
+            </div>
+            <Button variant="secondary" leftIcon="bookmark" rightIcon="chevron-right">
+              Save Design
+            </Button>
+          </div>
+        </section>
+
+        <!-- 4. Input Fields -->
+        <section class="ds-card">
+          <h2 class="ds-card-title">Input Fields</h2>
+          <p class="ds-card-subtitle">Form elements and dropdowns.</p>
+          <InteractiveInputFields client:load />
+        </section>
+      </div>
+
+      <!-- Row 2: Navigation & Product Card Variations -->
+      <div class="ds-row ds-row--mid">
+        <!-- 5. Navigation -->
+        <section class="ds-card">
+          <h2 class="ds-card-title">Navigation</h2>
+          <p class="ds-card-subtitle">Header, category navigation and footer style.</p>
+          <div class="ds-stack-12">
+            <div class="ds-mini-nav">
+              <BrandMark />
+              <nav class="ds-mini-nav-links" aria-label="Sample storefront navigation">
+                <span class="ds-mini-nav-link--active">MEN</span>
+                <span>WOMEN</span>
+                <span>KIDS</span>
+                <span>CUSTOMIZE</span>
+                <span>MEMBERSHIP</span>
+              </nav>
+              <div class="ds-mini-nav-actions">
+                <Icon name="bag" size={18} strokeWidth={1.6} />
+                <Icon name="user" size={18} strokeWidth={1.6} />
+              </div>
+            </div>
+
+            <div class="ds-breadcrumb">
+              <span>Home</span>
+              <span>/</span>
+              <span>Men</span>
+              <span>/</span>
+              <span>Kix Pulse Premium</span>
+              <span>/</span>
+              <span class="font-medium text-[#111111]">Customize</span>
+            </div>
+
+            <InteractiveCategoryPills client:load />
+          </div>
+        </section>
+
+        <!-- 6. Product Card Variations -->
+        <section class="ds-card">
+          <h2 class="ds-card-title">Product Card Variations</h2>
+          <p class="ds-card-subtitle">Different styles used across the app for variety.</p>
+          <div class="ds-products-grid">
+            {
+              productVariations.map((card) => (
+                <ProductCard
+                  title={card.title}
+                  price={card.price}
+                  originalPrice={card.originalPrice}
+                  imageSrc={card.imageSrc}
+                  imageAlt={card.imageAlt}
+                  tileTone={card.tileTone}
+                  badgeText={card.badgeText}
+                  badgeVariant={card.badgeVariant}
+                  rating={card.rating}
+                />
+              ))
+            }
+          </div>
+        </section>
+      </div>
+
+      <!-- Row 3: Thumbnails, Selectors, Badges, Icons -->
+      <div class="ds-row ds-row--bottom">
+        <!-- 7. Thumbnails -->
+        <section class="ds-card">
+          <h2 class="ds-card-title">Thumbnails</h2>
+          <p class="ds-card-subtitle">Product image thumbnails and view selector.</p>
+          <InteractiveThumbnails client:load views={thumbnailViews} />
+        </section>
+
+        <!-- 8. Selectors -->
+        <section class="ds-card">
+          <h2 class="ds-card-title">Selectors</h2>
+          <p class="ds-card-subtitle">Color, size and variant selection.</p>
+          <InteractiveSelectors client:load />
+        </section>
+
+        <!-- 9. Badges -->
+        <section class="ds-card">
+          <h2 class="ds-card-title">Badges</h2>
+          <p class="ds-card-subtitle">Product, sale and status badges.</p>
+          <div class="ds-badges-grid">
+            <Badge variant="solid-sale">NEW RELEASE</Badge>
+            <Badge variant="soft-sale">16% OFF</Badge>
+            <Badge variant="info">BESTSELLER</Badge>
+            <Badge variant="muted">LIMITED</Badge>
+            <Badge variant="success">IN STOCK</Badge>
+            <Badge variant="surface">CUSTOMIZABLE</Badge>
+          </div>
+        </section>
+
+        <!-- 10. Icons -->
+        <section class="ds-card">
+          <h2 class="ds-card-title">Icons</h2>
+          <p class="ds-card-subtitle">Minimal line icons (24px)</p>
+          <div class="ds-icons-grid">
+            {
+              iconGallery.map((iconName) => (
+                <span class="inline-flex items-center justify-center text-[#111111]" title={iconName}>
+                  <Icon name={iconName} size={22} strokeWidth={1.6} />
+                </span>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</Layout>

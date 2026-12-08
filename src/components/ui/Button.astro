@@ -1,0 +1,45 @@
+---
+import { Button as ReactButton, type ButtonVariant } from "./react/Button";
+import type { IconName } from "./react/Icon";
+
+interface Props {
+  variant?: ButtonVariant;
+  leftIcon?: IconName;
+  rightIcon?: IconName;
+  centered?: boolean;
+  display?: boolean;
+  loading?: boolean;
+  href?: string;
+  disabled?: boolean;
+  type?: "button" | "submit" | "reset";
+  class?: string;
+}
+
+const {
+  variant = "primary",
+  leftIcon,
+  rightIcon,
+  centered = false,
+  display = false,
+  loading = false,
+  href,
+  disabled = false,
+  type = "button",
+  class: className,
+} = Astro.props;
+---
+
+<ReactButton
+  variant={variant}
+  leftIcon={leftIcon}
+  rightIcon={rightIcon}
+  centered={centered}
+  display={display}
+  loading={loading}
+  href={href}
+  disabled={disabled}
+  type={type}
+  className={className}
+>
+  <slot />
+</ReactButton>

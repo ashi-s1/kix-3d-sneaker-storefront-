@@ -21,6 +21,10 @@ pnpm-debug.log*
 .env.production
 .env.local
 
+# seed scripts & catalog inputs / raw 3D models
+.seed/
+models/raw/
+
 # macOS-specific files
 .DS_Store
 

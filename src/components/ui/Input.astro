@@ -1,0 +1,51 @@
+---
+import { Input as ReactInput, type InputVariant } from "./react/Input";
+
+interface Props {
+  variant?: InputVariant;
+  id?: string;
+  name?: string;
+  label?: string;
+  placeholder?: string;
+  value?: string;
+  defaultValue?: string;
+  options?: string[];
+  ariaLabel?: string;
+  autoComplete?: string;
+  disabled?: boolean;
+  error?: string;
+  class?: string;
+}
+
+const {
+  variant = "text",
+  id,
+  name,
+  label,
+  placeholder,
+  value,
+  defaultValue,
+  options = [],
+  ariaLabel,
+  autoComplete,
+  disabled = false,
+  error,
+  class: className,
+} = Astro.props;
+---
+
+<ReactInput
+  variant={variant}
+  id={id}
+  name={name}
+  label={label}
+  placeholder={placeholder}
+  value={value}
+  defaultValue={defaultValue}
+  options={options}
+  ariaLabel={ariaLabel}
+  autoComplete={autoComplete}
+  disabled={disabled}
+  error={error}
+  className={className}
+/>

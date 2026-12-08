@@ -1,0 +1,26 @@
+---
+import { Checkbox as ReactCheckbox } from "./react/Checkbox";
+
+interface Props {
+  id?: string;
+  name?: string;
+  checked?: boolean;
+  disabled?: boolean;
+  error?: string;
+  class?: string;
+}
+
+const { id, name, checked = false, disabled = false, error, class: className } = Astro.props;
+---
+
+<ReactCheckbox
+  id={id}
+  name={name}
+  checked={checked}
+  disabled={disabled}
+  error={error}
+  onChange={() => {}}
+  className={className}
+>
+  <slot />
+</ReactCheckbox>

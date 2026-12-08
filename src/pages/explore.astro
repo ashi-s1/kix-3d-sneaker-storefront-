@@ -1,0 +1,75 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/site.css";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import SiteFooter from "../components/ui/SiteFooter.astro";
+import { ExploreView } from "../components/storefront/ExploreView";
+import { fetchCategories, searchCatalog } from "../wix/storefront/catalog";
+import type { Category, ProductSummary } from "../wix/storefront/types";
+
+const params = Astro.url.searchParams;
+const rawCategory = params.get("category")?.trim() || null;
+const rawQuery = params.get("q")?.trim() || undefined;
+const rawMin = params.get("min");
+const rawMax = params.get("max");
+
+const minPrice = rawMin !== null && rawMin !== "" && Number.isFinite(Number(rawMin)) ? Number(rawMin) : undefined;
+const maxPrice = rawMax !== null && rawMax !== "" && Number.isFinite(Number(rawMax)) ? Number(rawMax) : undefined;
+
+let categories: Category[] = [];
+let initialCategoryId: string | null = null;
+let initialProducts: ProductSummary[] = [];
+let initialTotal: number | null = null;
+let initialError = false;
+
+try {
+  categories = await fetchCategories();
+  if (categories.length === 0) {
+    initialError = true;
+  } else if (rawCategory) {
+    const matched = categories.find(
+      (c) => c.id === rawCategory || c.slug.toLowerCase() === rawCategory.toLowerCase(),
+    );
+    initialCategoryId = matched ? matched.id : null;
+  }
+
+  const catalogResult = await searchCatalog({
+    categoryId: initialCategoryId,
+    search: rawQuery,
+    minPrice,
+    maxPrice,
+    limit: 12,
+  });
+  initialProducts = catalogResult.products;
+  initialTotal = catalogResult.total;
+} catch {
+  initialError = true;
+}
+
+const activeNavPath =
+  rawCategory && ["men", "women", "kids"].includes(rawCategory.toLowerCase())
+    ? `/explore?category=${rawCategory.toLowerCase()}`
+    : params.get("customizable") === "true"
+      ? "/explore?customizable=true"
+      : "/explore";
+---
+
+<Layout
+  title="Explore Sneakers | KIX"
+  description="Browse all Kix sneakers by sport category, collection, price range, and color."
+>
+  <SiteHeader activePath={activeNavPath} />
+
+  <main class="explore-page">
+    <ExploreView
+      client:load
+      initialProducts={initialProducts}
+      initialCategories={categories}
+      initialCategoryId={initialCategoryId}
+      initialTotal={initialTotal}
+      initialError={initialError}
+    />
+  </main>
+
+  <SiteFooter />
+</Layout>

@@ -1,0 +1,58 @@
+---
+import { ProductCard as ReactProductCard, type ProductCardAnalytics, type TileTone } from "./react/ProductCard";
+import type { BadgeVariant } from "./react/Badge";
+
+interface Props {
+  title: string;
+  price: string;
+  originalPrice?: string;
+  imageSrc: string;
+  imageAlt: string;
+  imageSizes?: string;
+  href?: string;
+  quickAddHref?: string;
+  tileTone?: TileTone;
+  fullBleed?: boolean;
+  badgeText?: string;
+  badgeVariant?: BadgeVariant;
+  rating?: number;
+  analytics?: ProductCardAnalytics;
+  class?: string;
+}
+
+const {
+  title,
+  price,
+  originalPrice,
+  imageSrc,
+  imageAlt,
+  imageSizes,
+  href,
+  quickAddHref,
+  tileTone = "stone",
+  fullBleed = false,
+  badgeText,
+  badgeVariant = "solid-primary",
+  rating,
+  analytics,
+  class: className,
+} = Astro.props;
+---
+
+<ReactProductCard
+  title={title}
+  price={price}
+  originalPrice={originalPrice}
+  imageSrc={imageSrc}
+  imageAlt={imageAlt}
+  imageSizes={imageSizes}
+  href={href}
+  quickAddHref={quickAddHref}
+  tileTone={tileTone}
+  fullBleed={fullBleed}
+  badgeText={badgeText}
+  badgeVariant={badgeVariant}
+  rating={rating}
+  analytics={analytics}
+  className={className}
+/>

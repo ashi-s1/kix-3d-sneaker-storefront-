@@ -1,8 +1,303 @@
 ---
-import Hero from '../components/Hero.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import "../styles/site.css";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import SiteFooter from "../components/ui/SiteFooter.astro";
+import CategoryTile from "../components/ui/CategoryTile.astro";
+import ProductCard from "../components/ui/ProductCard.astro";
+import PromoBanner from "../components/ui/PromoBanner.astro";
+import Icon from "../components/ui/Icon.astro";
+import { AlertBanner } from "../components/ui/react/AlertBanner";
+import { HeroCarousel } from "../components/ui/react/HeroCarousel";
+import type { TileTone } from "../components/ui/react/ProductCard";
+import {
+  fetchCategories,
+  fetchProducts,
+  fetchProductsByCategory,
+} from "../wix/storefront/catalog";
+import type { Category, ProductSummary } from "../wix/storefront/types";
+import {
+  HOME_MEMBER_PERKS,
+  buildHeroSlides,
+  buildPromoBanner,
+} from "../data/home";
+
+const categoryTones: TileTone[] = ["stone", "mint", "peach", "blush", "lavender"];
+const arrivalTones: TileTone[] = ["stone", "mint", "peach"];
+const popularTones: TileTone[] = ["mint", "peach", "stone", "lavender"];
+
+let sportCategories: Category[] = [];
+let newArrivals: ProductSummary[] = [];
+let popular: ProductSummary[] = [];
+let allProducts: ProductSummary[] = [];
+let fetchError = false;
+
+try {
+  const [allCategories, catalogProducts] = await Promise.all([
+    fetchCategories(),
+    fetchProducts({ limit: 12 }),
+  ]);
+  allProducts = catalogProducts;
+
+  if (allCategories.length === 0 && catalogProducts.length === 0) {
+    fetchError = true;
+  } else {
+    const sportsCat = allCategories.find((c) => c.slug === "sports");
+    if (sportsCat) {
+      sportCategories = allCategories
+        .filter((c) => c.parentId === sportsCat.id)
+        .sort((a, b) => a.index - b.index || a.name.localeCompare(b.name))
+        .slice(0, 5);
+    }
+
+    const newArrivalsCat = allCategories.find((c) => c.slug === "new-arrivals");
+    const popularCat = allCategories.find((c) => c.slug === "popular");
+
+    [newArrivals, popular] = await Promise.all([
+      newArrivalsCat
+        ? fetchProductsByCategory(newArrivalsCat.id, { limit: 3 })
+        : Promise.resolve([]),
+      popularCat
+        ? fetchProductsByCategory(popularCat.id, { limit: 4 })
+        : Promise.resolve([]),
+    ]);
+  }
+} catch {
+  fetchError = true;
+}
+
+const productsBySlug = new Map<string, ProductSummary>();
+for (const p of [...allProducts, ...newArrivals, ...popular]) {
+  if (p.slug && !productsBySlug.has(p.slug)) {
+    productsBySlug.set(p.slug, p);
+  }
+}
+
+const heroSlides = buildHeroSlides(productsBySlug);
+const promoBanner = buildPromoBanner(productsBySlug);
+
+function displayPrice(p: ProductSummary): { price: string; originalPrice?: string } {
+  if (p.fromPrice) return { price: `From ${p.price}` };
+  if (p.price && p.maxPrice && p.price !== p.maxPrice) {
+    return { price: `${p.price} – ${p.maxPrice}` };
+  }
+  return {
+    price: p.price,
+    originalPrice: p.compareAtPrice ?? undefined,
+  };
+}
 ---
 
-<Layout>
-	<Hero />
+<Layout title="Kix — Custom 3D Sneaker Store">
+  <div class="home-page">
+    <SiteHeader activePath="/" />
+
+    <main class="home-container home-main">
+      {fetchError && (
+        <AlertBanner
+          variant="error"
+          message="We couldn't load the live sneaker catalog right now. Please refresh in a moment."
+        />
+      )}
+
+      <!-- Hero Carousel -->
+      <HeroCarousel client:load slides={heroSlides} />
+
+      <!-- Shop by Category -->
+      <section aria-labelledby="cat-heading">
+        <div class="home-section-head">
+          <h2 id="cat-heading" class="home-section-title">Shop by Category</h2>
+          <a href="/explore" class="text-[12px] font-medium text-[#111111] kix-link-underline">
+            View All
+          </a>
+        </div>
+        {sportCategories.length > 0 ? (
+          <div class="home-categories-grid">
+            {sportCategories.map((category, idx) => (
+              <CategoryTile
+                name={category.name}
+                imageUrl={category.imageUrl}
+                href={`/explore?category=${encodeURIComponent(category.slug)}`}
+                tileTone={categoryTones[idx % categoryTones.length]}
+                categoryId={category.id}
+                categorySlug={category.slug}
+                position={idx + 1}
+              />
+            ))}
+          </div>
+        ) : (
+          <p class="m-0 rounded-[12px] border border-[#EDE8E1] bg-[#FAF8F5] px-4 py-6 text-[13px] text-[#6B7280]">
+            No categories available right now.
+          </p>
+        )}
+      </section>
+
+      <!-- New Arrivals -->
+      <section aria-labelledby="arrivals-heading">
+        <div class="home-section-head">
+          <h2 id="arrivals-heading" class="home-section-title">New Arrivals</h2>
+          <a
+            href="/explore?category=new-arrivals"
+            class="text-[12px] font-medium text-[#111111] kix-link-underline"
+          >
+            View All
+          </a>
+        </div>
+        {newArrivals.length > 0 ? (
+          <div class="home-arrivals-grid">
+            {newArrivals.map((product, idx) => {
+              const pricing = displayPrice(product);
+              const href = `/products/${encodeURIComponent(product.slug)}`;
+              return (
+                <ProductCard
+                  title={product.name}
+                  price={pricing.price}
+                  originalPrice={pricing.originalPrice}
+                  imageSrc={product.imageUrl}
+                  imageAlt={product.name}
+                  imageSizes="(min-width: 768px) 33vw, 50vw"
+                  href={href}
+                  quickAddHref={href}
+                  tileTone={arrivalTones[idx % arrivalTones.length]}
+                  fullBleed={true}
+                  badgeText={product.ribbons[0] ?? undefined}
+                  analytics={{
+                    id: product.id,
+                    slug: product.slug,
+                    section: "new_arrivals",
+                    position: idx + 1,
+                  }}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <p class="m-0 rounded-[12px] border border-[#EDE8E1] bg-[#FAF8F5] px-4 py-6 text-[13px] text-[#6B7280]">
+            No new arrivals are listed yet.
+          </p>
+        )}
+      </section>
+
+      <!-- Mid-Page Promo Banner -->
+      <PromoBanner banner={promoBanner} />
+
+      <!-- Popular Right Now -->
+      <section aria-labelledby="popular-heading">
+        <div class="home-section-head">
+          <h2 id="popular-heading" class="home-section-title">Popular Right Now</h2>
+          <a
+            href="/explore?category=popular"
+            class="text-[12px] font-medium text-[#111111] kix-link-underline"
+          >
+            View All
+          </a>
+        </div>
+        {popular.length > 0 ? (
+          <div class="home-popular-grid">
+            {popular.map((product, idx) => {
+              const pricing = displayPrice(product);
+              const href = `/products/${encodeURIComponent(product.slug)}`;
+              return (
+                <ProductCard
+                  title={product.name}
+                  price={pricing.price}
+                  originalPrice={pricing.originalPrice}
+                  imageSrc={product.imageUrl}
+                  imageAlt={product.name}
+                  imageSizes="(min-width: 1024px) 25vw, 50vw"
+                  href={href}
+                  quickAddHref={href}
+                  tileTone={popularTones[idx % popularTones.length]}
+                  fullBleed={true}
+                  badgeText={product.ribbons[0] ?? undefined}
+                  analytics={{
+                    id: product.id,
+                    slug: product.slug,
+                    section: "popular",
+                    position: idx + 1,
+                  }}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <p class="m-0 rounded-[12px] border border-[#EDE8E1] bg-[#FAF8F5] px-4 py-6 text-[13px] text-[#6B7280]">
+            No popular sneakers are listed yet.
+          </p>
+        )}
+      </section>
+
+      <!-- Members Get More -->
+      <section aria-labelledby="members-heading">
+        <div class="home-section-head">
+          <h2 id="members-heading" class="home-section-title">Members Get More</h2>
+        </div>
+        <div class="home-perks-grid">
+          {HOME_MEMBER_PERKS.map((perk) => (
+            <div class="kix-perk-card">
+              <div class="kix-perk-icon">
+                <Icon name={perk.icon} size={18} strokeWidth={1.6} />
+              </div>
+              <div>
+                <h3 class="m-0 text-[13px] font-bold leading-[18px] text-[#111111]">
+                  {perk.title}
+                </h3>
+                <p class="m-0 mt-0.5 text-[12px] leading-[17px] text-[#6B7280]">
+                  {perk.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter />
+  </div>
 </Layout>
+
+<script>
+  import { track, type HomeProductSection, type ProductClickTrigger } from "../scripts/analytics";
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+
+    const productEl = target.closest<HTMLElement>("[data-analytics-product]");
+    if (productEl) {
+      track("product_clicked", {
+        product_id: productEl.dataset.productId ?? "",
+        product_slug: productEl.dataset.productSlug ?? "",
+        product_name: productEl.dataset.productName ?? "",
+        price: productEl.dataset.productPrice ?? "",
+        section: (productEl.dataset.productSection as HomeProductSection) ?? "new_arrivals",
+        position: Number(productEl.dataset.productPos ?? 1),
+        trigger: (productEl.dataset.productTrigger as ProductClickTrigger) ?? "card_image",
+      });
+      return;
+    }
+
+    const promoEl = target.closest<HTMLElement>("[data-analytics-promo]");
+    if (promoEl) {
+      track("promotion_clicked", {
+        promotion_id: promoEl.dataset.promoId ?? "",
+        promotion_name: promoEl.dataset.promoName ?? "",
+        placement: "promo_banner",
+        product_slug: promoEl.dataset.promoSlug || undefined,
+        target_url: promoEl.dataset.promoUrl ?? "/explore",
+      });
+      return;
+    }
+
+    const categoryEl = target.closest<HTMLElement>("[data-analytics-category]");
+    if (categoryEl) {
+      track("category_clicked", {
+        category_id: categoryEl.dataset.categoryId ?? "",
+        category_slug: categoryEl.dataset.categorySlug ?? "",
+        category_name: categoryEl.dataset.categoryName ?? "",
+        position: Number(categoryEl.dataset.categoryPos ?? 1),
+        placement: "home_categories",
+      });
+    }
+  });
+</script>

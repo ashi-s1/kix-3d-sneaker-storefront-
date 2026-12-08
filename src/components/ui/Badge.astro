@@ -1,0 +1,15 @@
+---
+import { Badge as ReactBadge, type BadgeVariant } from "./react/Badge";
+
+interface Props {
+  variant?: BadgeVariant;
+  size?: "md" | "sm";
+  class?: string;
+}
+
+const { variant = "muted", size = "md", class: className } = Astro.props;
+---
+
+<ReactBadge variant={variant} size={size} className={className}>
+  <slot />
+</ReactBadge>

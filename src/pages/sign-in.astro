@@ -1,0 +1,15 @@
+---
+import AuthSplitLayout from "../components/auth/AuthSplitLayout.astro";
+import { SignInForm } from "../components/auth/SignInForm";
+---
+
+<AuthSplitLayout
+  title="Kix — Sign In"
+  headlineLines={["SNEAKERS", "MOVE CULTURE", "FORWARD"]}
+  subtitleLines={["Same passion.", "A more personal experience."]}
+  imageSrc="/images/unsplash/YxFXHNNVDko.jpg"
+  imageAlt="Kix Court 1 Retro red high-top sneaker"
+  activePath="/sign-in"
+>
+  <SignInForm client:only="react" />
+</AuthSplitLayout>

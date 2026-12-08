@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/site.css";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import SiteFooter from "../components/ui/SiteFooter.astro";
+import { AccountPage } from "../components/members/AccountPage";
+import { resolveAndSyncServerMember } from "../wix/members/server-profile";
+
+const serverMember = await resolveAndSyncServerMember(Astro.cookies);
+const initialMember = serverMember ?? undefined;
+---
+
+<Layout title="Kix — My Account">
+  <SiteHeader activePath="/account" initialMember={initialMember} />
+
+  <main class="account-page">
+    <div class="account-shell">
+      <div>
+        <h1 class="m-0 kix-display-headline text-[42px] leading-10">MY ACCOUNT</h1>
+        <p class="m-0 mt-2 text-[14px] text-[#6B7280]">
+          Your Kix member profile and sign-in details.
+        </p>
+      </div>
+
+      <AccountPage client:only="react" initialMember={initialMember} />
+    </div>
+  </main>
+
+  <SiteFooter />
+</Layout>

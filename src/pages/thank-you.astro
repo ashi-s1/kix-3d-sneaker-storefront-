@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/site.css";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import SiteFooter from "../components/ui/SiteFooter.astro";
+import { ThankYouView } from "../components/storefront/ThankYouView";
+import { fetchOrderById } from "../wix/storefront/orders";
+import { resolveAndSyncServerMember } from "../wix/members/server-profile";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+
+const serverMember = await resolveAndSyncServerMember(Astro.cookies);
+const initialMember = serverMember ?? undefined;
+
+const orderId = Astro.url.searchParams.get("orderId")?.trim() ?? "";
+const order = orderId ? await fetchOrderById(orderId) : null;
+---
+
+<Layout title="Order Confirmation | KIX" description="Order confirmation and summary for your Kix purchase.">
+  <SiteHeader activePath="/cart" initialMember={initialMember} />
+
+  <main class="thankyou-page">
+    <ThankYouView
+      client:load
+      order={order}
+      hasOrderIdParam={Boolean(orderId)}
+      isSignedIn={Boolean(serverMember)}
+    />
+  </main>
+
+  <SiteFooter />
+</Layout>

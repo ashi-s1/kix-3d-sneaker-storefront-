@@ -1,0 +1,13 @@
+---
+import { CategoryPill as ReactCategoryPill } from "./react/CategoryPill";
+
+interface Props {
+  label: string;
+  active?: boolean;
+  class?: string;
+}
+
+const { label, active = false, class: className } = Astro.props;
+---
+
+<ReactCategoryPill label={label} active={active} className={className} />

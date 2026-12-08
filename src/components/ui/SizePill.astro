@@ -1,0 +1,13 @@
+---
+import { SizePill as ReactSizePill } from "./react/SizePill";
+
+interface Props {
+  sizeLabel: string;
+  selected?: boolean;
+  class?: string;
+}
+
+const { sizeLabel, selected = false, class: className } = Astro.props;
+---
+
+<ReactSizePill sizeLabel={sizeLabel} selected={selected} className={className} />

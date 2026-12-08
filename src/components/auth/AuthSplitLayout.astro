@@ -1,0 +1,66 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/site.css";
+import SiteHeader from "../ui/SiteHeader.astro";
+
+interface Props {
+  title: string;
+  headlineLines: string[];
+  subtitleLines: string[];
+  imageSrc: string;
+  imageAlt: string;
+  activePath?: string;
+}
+
+const {
+  title,
+  headlineLines,
+  subtitleLines,
+  imageSrc,
+  imageAlt,
+  activePath = "/sign-in",
+} = Astro.props;
+---
+
+<Layout title={title}>
+  <div class="auth-shell">
+    <SiteHeader activePath={activePath} />
+
+    <main class="auth-split">
+      <section class="auth-editorial" aria-label="Brand showcase">
+        <div class="auth-editorial-copy">
+          <h1 class="m-0 kix-display-headline auth-editorial-title">
+            {
+              headlineLines.map((line, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {line}
+                </>
+              ))
+            }
+          </h1>
+          <p class="auth-editorial-subtitle">
+            {
+              subtitleLines.map((line, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {line}
+                </>
+              ))
+            }
+          </p>
+        </div>
+
+        <div class="auth-editorial-media">
+          <img src={imageSrc} alt={imageAlt} />
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-card">
+          <slot />
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>

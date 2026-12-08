@@ -1,0 +1,59 @@
+---
+import Button from "./Button.astro";
+import { imgAttrs } from "../../wix/media";
+import type { PromoBannerData } from "../../data/home";
+
+interface Props {
+  banner: PromoBannerData;
+}
+
+const { banner } = Astro.props;
+const mediaAttrs = banner.imageUrl ? imgAttrs(banner.imageUrl, "(min-width: 768px) 54vw, 100vw") : null;
+---
+
+<section class="kix-promo-banner" aria-label={banner.eyebrow}>
+  <div class="home-promo-grid">
+    <div class="home-promo-copy">
+      <p class="m-0 mb-2 text-[11px] font-bold tracking-[0.06em] uppercase text-[#111111]">
+        {banner.eyebrow}
+      </p>
+      <h2 class="m-0 kix-display-headline home-promo-title">
+        {banner.headline}
+      </h2>
+      <p class="m-0 mt-2.5 text-[14px] leading-[20px] text-[#4B5563]">
+        {banner.subtitle}
+      </p>
+      <div
+        class="mt-6 w-[132px]"
+        data-analytics-promo
+        data-promo-id={banner.id}
+        data-promo-name={banner.headline}
+        data-promo-slug={banner.productSlug}
+        data-promo-url={banner.ctaHref}
+      >
+        <Button variant="primary" centered href={banner.ctaHref}>
+          {banner.ctaLabel}
+        </Button>
+      </div>
+    </div>
+
+    <div class="home-promo-media">
+      {mediaAttrs && "src" in mediaAttrs ? (
+        <img
+          {...mediaAttrs}
+          alt={banner.imageAlt}
+          class="kix-banner-media-mask"
+        />
+      ) : (
+        <div class="w-full h-full bg-[#CFC3BE]" aria-hidden="true" />
+      )}
+    </div>
+  </div>
+
+  <div class="absolute bottom-4 right-6 flex items-center gap-2 z-10" aria-hidden="true">
+    <span class="kix-dot kix-dot--active" />
+    <span class="kix-dot" />
+    <span class="kix-dot" />
+    <span class="kix-dot" />
+  </div>
+</section>

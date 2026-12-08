@@ -1,0 +1,17 @@
+# Plans Index
+
+| # | Plan | Status | Summary |
+| --- | --- | --- | --- |
+| 01 | [01-design-system.md](./01-design-system.md) | approved | Design tokens (`global.css`, `site.css`), Astro + React UI primitives in `src/components/ui/`, and `/design-system` showcase page. |
+| 02 | [02-home-page.md](./02-home-page.md) | done | Full Kix landing page (`/`) from header to footer using `src/components/ui/` primitives and `wix-headless-kit` DTO-shaped `src/data/mock.ts`. |
+| 03 | [03-auth-pages.md](./03-auth-pages.md) | done | Split-screen `/sign-in` and `/sign-up` (`/create-account` redirect) auth pages with validation, password toggles, loading/error states, and Continue with Google (no live auth). |
+| 04 | [04-wix-members-auth.md](./04-wix-members-auth.md) | done | Wire Wix Members auth on `/sign-in` & `/sign-up` (email/password, reCAPTCHA Enterprise, email verification, inline Forgot Password, Google OAuth), header `MemberMenu`, and `/account` page with editable profile. |
+| 05 | [05-store-data-and-catalog.md](./05-store-data-and-catalog.md) | done | Page-by-page data architecture across all 7 designs, Kix catalog setup in Wix Stores from `.seed/kix-catalog/` (without 3D models), and `wix-headless-kit` storefront data layer & hooks. |
+| 06 | [06-home-live-data.md](./06-home-live-data.md) | done | Switch `/` Home page from `mock.ts` to live Wix Stores data (`catalog.ts`, `useCart`), keep exact `wix-home.png` visual parity, and track product/promotion/category clicks via PostHog `track()`. |
+| 07 | [07-explore-page.md](./07-explore-page.md) | done | Build `/explore` matching `wix-explore.png` via `useShop()` (categories with counts, price & color filters, search, shareable URL query state, mobile filter sheet) and PostHog browsing/filtering tracking. |
+| 08 | [08-product-detail-page.md](./08-product-detail-page.md) | done | Build `/products/[slug]` matching `wix-details.png` via `useProductDetail()`, `useCart()`, `@wix/seo`, live gallery/pickers/details/recommendations, disabled `3D` controls, and PostHog view/add tracking. |
+| 09 | [09-product-models-cms.md](./09-product-models-cms.md) | done | Upload all 12 `.glb` models from `.seed/kix-catalog/` to Wix Media Manager and populate the `ProductModels` CMS collection with live `productId`, `parts`, and `choiceId`-mapped `presets`. |
+| 10 | [10-product-3d-viewer.md](./10-product-3d-viewer.md) | done | Enable inline React Three Fiber 3D viewer on `/products/[slug]` (`3D` button & `3D View` thumbnail), live color-preset tinting from `ProductModels`, photo fallback, and PostHog analytics/error tracking. |
+| 11 | [11-3d-customizer-saved-designs.md](./11-3d-customizer-saved-designs.md) | done | Inline 3D part-by-part sneaker customizer panel, proportional multi-color circle swatch beside color variants, `Design code` auto-fill, and member-owned `SavedDesigns` CMS save/reopen/delete on PDP & `/account`. |
+| 12 | [12-customizer-codes-areas-undo.md](./12-customizer-codes-areas-undo.md) | done | Deterministic 16-color `KX...` design codes, real 3D geometry surface-area proportions, live `?design=` URL sync, duplicate `"Already saved"` check, 5s `Undo` delete, and `/design-system` swatch. |
+| 13 | [13-cart-checkout-orders-analytics.md](./13-cart-checkout-orders-analytics.md) | done | `/cart` page from `wix-cart.png`, Wix Hosted Checkout + `/thank-you`, `Design code` + changed-color dots + `"Edit design"`, paginated `/account` Past Orders, and `wix-app` paid-order PostHog event. |

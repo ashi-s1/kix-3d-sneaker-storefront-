@@ -1,0 +1,15 @@
+---
+import { Icon as ReactIcon, type IconName } from "./react/Icon";
+
+interface Props {
+  name: IconName;
+  size?: number;
+  strokeWidth?: number;
+  fill?: string;
+  class?: string;
+}
+
+const { name, size = 20, strokeWidth = 1.6, fill = "none", class: className } = Astro.props;
+---
+
+<ReactIcon name={name} size={size} strokeWidth={strokeWidth} fill={fill} className={className} />

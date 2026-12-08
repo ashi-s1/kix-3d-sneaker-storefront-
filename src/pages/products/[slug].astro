@@ -1,0 +1,119 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/site.css";
+import SiteHeader from "../../components/ui/SiteHeader.astro";
+import SiteFooter from "../../components/ui/SiteFooter.astro";
+import { ProductDetailView, type CategoryTag } from "../../components/storefront/ProductDetailView";
+import {
+  fetchCategories,
+  fetchProductBySlug,
+  fetchProducts,
+  fetchProductsByCategory,
+} from "../../wix/storefront/catalog";
+import type { Category, ProductDetail, ProductSummary } from "../../wix/storefront/types";
+import { fetchProductModel, type ProductModelData } from "../../wix/storefront/product-models";
+import { WIX_APPS } from "@wix/essentials";
+import { SEO } from "@wix/seo/components";
+import { loadSEOTagsServiceConfig } from "@wix/seo/services";
+import { seoTags } from "@wix/seo";
+
+export const wixMetadata = {
+  appDefId: WIX_APPS.checkoutAndOrders.id,
+  pageIdentifier: WIX_APPS.checkoutAndOrders.productPageMetadata.pageIdentifier,
+  identifiers: { slug: WIX_APPS.checkoutAndOrders.productPageMetadata.identifiers.handle },
+};
+
+const slug = Astro.params.slug!;
+const forwardedUrl = Astro.request.headers.get("x-wix-forwarded-url");
+const pageUrl =
+  forwardedUrl && URL.canParse(forwardedUrl) && /^https?:$/.test(new URL(forwardedUrl).protocol)
+    ? forwardedUrl
+    : Astro.url.href;
+
+let product: ProductDetail | null = null;
+let allCategories: Category[] = [];
+let seoTagsServiceConfig: Awaited<ReturnType<typeof loadSEOTagsServiceConfig>> | null = null;
+
+try {
+  [product, allCategories, seoTagsServiceConfig] = await Promise.all([
+    fetchProductBySlug(slug),
+    fetchCategories(),
+    loadSEOTagsServiceConfig({
+      pageUrl,
+      itemType: seoTags.ItemType.STORES_PRODUCT,
+      itemData: { slug },
+    }).catch(() => null),
+  ]);
+} catch {
+  // Guarded so SSR doesn't throw mid-stream.
+}
+
+if (!product) {
+  return new Response(null, { status: 404 });
+}
+
+const categoryTags: CategoryTag[] = [];
+const directIds = new Set(product.categoryIds);
+const sportCats = allCategories
+  .filter((c) => directIds.has(c.id) && c.slug !== "sports")
+  .sort((a, b) => (a.parentId ? 0 : 1) - (b.parentId ? 0 : 1) || a.index - b.index);
+
+for (const c of sportCats) {
+  categoryTags.push({ id: c.id, name: c.name, slug: c.slug });
+}
+
+let recommendations: ProductSummary[] = [];
+let productModel: ProductModelData | null = null;
+let productModelError: string | null = null;
+try {
+  const recCategory = sportCats[0];
+  const [fromCategory, modelRes] = await Promise.all([
+    recCategory ? fetchProductsByCategory(recCategory.id, { limit: 6 }) : Promise.resolve([]),
+    fetchProductModel(product.id),
+  ]);
+  productModel = modelRes.model;
+  productModelError = modelRes.error;
+  const seen = new Set<string>([product.id]);
+  for (const item of fromCategory) {
+    if (!seen.has(item.id) && recommendations.length < 4) {
+      seen.add(item.id);
+      recommendations.push(item);
+    }
+  }
+  if (recommendations.length < 4) {
+    const more = await fetchProducts({ limit: 8 });
+    for (const item of more) {
+      if (!seen.has(item.id) && recommendations.length < 4) {
+        seen.add(item.id);
+        recommendations.push(item);
+      }
+    }
+  }
+} catch {
+  /* recommendations & model lookup are non-fatal */
+}
+
+const plainDescription = product.descriptionHtml
+  ? product.descriptionHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+  : `Explore ${product.name} at Kix.`;
+---
+
+<Layout title={`${product.name} | KIX`} description={plainDescription}>
+  {seoTagsServiceConfig && (
+    <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} slot="seo-tags" />
+  )}
+  <SiteHeader activePath="/explore" />
+
+  <main class="pdp-page">
+    <ProductDetailView
+      client:load
+      initial={product}
+      categoryTags={categoryTags}
+      recommendations={recommendations}
+      productModel={productModel}
+      productModelError={productModelError}
+    />
+  </main>
+
+  <SiteFooter />
+</Layout>

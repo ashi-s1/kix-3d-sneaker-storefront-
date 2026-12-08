@@ -1,0 +1,19 @@
+---
+import { SiteHeader as ReactSiteHeader, type NavItem } from "./react/SiteHeader";
+import type { CurrentMember } from "../../wix/members/types";
+
+interface Props {
+  navItems?: NavItem[];
+  activePath?: string;
+  initialMember?: CurrentMember | null;
+}
+
+const { navItems, activePath = "/", initialMember } = Astro.props;
+---
+
+<ReactSiteHeader
+  client:load
+  navItems={navItems}
+  activePath={activePath}
+  initialMember={initialMember}
+/>

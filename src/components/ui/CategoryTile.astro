@@ -1,0 +1,51 @@
+---
+import type { TileTone } from "./react/ProductCard";
+import { imgAttrs } from "../../wix/media";
+
+interface Props {
+  name: string;
+  imageUrl: string;
+  href: string;
+  tileTone?: TileTone;
+  categoryId?: string;
+  categorySlug?: string;
+  position?: number;
+}
+
+const {
+  name,
+  imageUrl,
+  href,
+  tileTone = "stone",
+  categoryId,
+  categorySlug,
+  position,
+} = Astro.props;
+
+const mediaAttrs = imageUrl ? imgAttrs(imageUrl, "(min-width: 1024px) 20vw, 50vw") : null;
+---
+
+<a
+  href={href}
+  class="group flex flex-col gap-2.5 no-underline text-[#111111]"
+  data-analytics-category={categoryId ? "true" : undefined}
+  data-category-id={categoryId}
+  data-category-slug={categorySlug}
+  data-category-name={name}
+  data-category-pos={position}
+>
+  <div class={`kix-product-tile kix-product-tile--${tileTone} kix-product-tile--bleed`}>
+    {mediaAttrs && "src" in mediaAttrs ? (
+      <img
+        {...mediaAttrs}
+        alt={name}
+        class="group-hover:scale-[1.03] transition-transform duration-200"
+      />
+    ) : (
+      <div class="w-full h-full flex items-center justify-center text-xs font-medium text-[#6B7280]">
+        {name}
+      </div>
+    )}
+  </div>
+  <span class="text-[13px] font-medium leading-[18px] text-[#111111]">{name}</span>
+</a>

@@ -1,0 +1,18 @@
+---
+import AuthSplitLayout from "../components/auth/AuthSplitLayout.astro";
+import { SignUpForm } from "../components/auth/SignUpForm";
+---
+
+<AuthSplitLayout
+  title="Kix — Create Account"
+  headlineLines={["JOIN A BIGGER", "SNEAKER CULTURE"]}
+  subtitleLines={[
+    "Create an account to track orders, save your",
+    "favorites, and get early access to new releases.",
+  ]}
+  imageSrc="/images/unsplash/PcI3V1VbbrU.jpg"
+  imageAlt="Kix Strap High LX studio sneaker"
+  activePath="/sign-in"
+>
+  <SignUpForm client:only="react" />
+</AuthSplitLayout>

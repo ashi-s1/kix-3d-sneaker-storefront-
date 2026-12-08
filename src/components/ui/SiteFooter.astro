@@ -1,0 +1,125 @@
+---
+import BrandMark from "./BrandMark.astro";
+import Input from "./Input.astro";
+import IconButton from "./IconButton.astro";
+import Icon from "./Icon.astro";
+
+const shopLinks = [
+  { label: "Men", href: "/explore?category=men" },
+  { label: "Women", href: "/explore?category=women" },
+  { label: "Kids", href: "/explore?category=kids" },
+  { label: "Customize", href: "/explore?customizable=true" },
+  { label: "Sale", href: "/explore" },
+];
+
+const supportLinks = [
+  { label: "Help Center", href: "/design-system" },
+  { label: "Order Status", href: "/sign-in" },
+  { label: "Size Guide", href: "/design-system" },
+  { label: "3D Studio Guide", href: "/explore" },
+];
+
+const companyLinks = [
+  { label: "About Kix", href: "/" },
+  { label: "Sustainability", href: "/" },
+  { label: "Careers", href: "/" },
+  { label: "News", href: "/" },
+];
+---
+
+<footer class="kix-site-footer">
+  <div class="home-container">
+    <div class="home-footer-inner">
+      <div class="flex flex-col justify-between gap-4">
+        <a href="/" className="no-underline w-fit" aria-label="Kix Home">
+          <BrandMark />
+        </a>
+        <p class="m-0 text-[11px] text-[#6B7280]">© 2026 Kix, Inc. All rights reserved.</p>
+      </div>
+
+      <div>
+        <h3 class="m-0 mb-2.5 text-[12px] font-bold text-[#111111]">Shop</h3>
+        <ul class="m-0 p-0 list-none flex flex-col gap-0.5">
+          {
+            shopLinks.map((link) => (
+              <li>
+                <a href={link.href} class="kix-footer-link">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="m-0 mb-2.5 text-[12px] font-bold text-[#111111]">Support</h3>
+        <ul class="m-0 p-0 list-none flex flex-col gap-0.5">
+          {
+            supportLinks.map((link) => (
+              <li>
+                <a href={link.href} class="kix-footer-link">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="m-0 mb-2.5 text-[12px] font-bold text-[#111111]">Company</h3>
+        <ul class="m-0 p-0 list-none flex flex-col gap-0.5">
+          {
+            companyLinks.map((link) => (
+              <li>
+                <a href={link.href} class="kix-footer-link">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div>
+          <h3 class="m-0 text-[12px] font-bold text-[#111111]">Join Our Newsletter</h3>
+          <p class="m-0 mt-1 text-[11px] text-[#6B7280]">
+            Be the first to know about new releases.
+          </p>
+        </div>
+
+        <form class="flex items-center gap-2 w-full min-w-0" action="/sign-in" method="get">
+          <Input
+            variant="text"
+            placeholder="Email address"
+            ariaLabel="Newsletter email address"
+            class="min-w-0 flex-1"
+          />
+          <IconButton
+            icon="chevron-right"
+            variant="solid"
+            size="square"
+            label="Subscribe to newsletter"
+          />
+        </form>
+
+        <div class="flex items-center gap-3 pt-1 text-[#6B7280]">
+          <a href="/" aria-label="Share Kix" class="text-inherit hover:text-[#111111]">
+            <Icon name="share" size={16} strokeWidth={1.6} />
+          </a>
+          <a href="/explore" aria-label="Browse catalog" class="text-inherit hover:text-[#111111]">
+            <Icon name="grid" size={16} strokeWidth={1.6} />
+          </a>
+          <a href="/design-system" aria-label="3D Studio" class="text-inherit hover:text-[#111111]">
+            <Icon name="refresh" size={16} strokeWidth={1.6} />
+          </a>
+          <a href="/sign-in" aria-label="Member rewards" class="text-inherit hover:text-[#111111]">
+            <Icon name="gift" size={16} strokeWidth={1.6} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

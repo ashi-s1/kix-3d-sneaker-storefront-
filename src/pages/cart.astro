@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/site.css";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import SiteFooter from "../components/ui/SiteFooter.astro";
+import { CartView } from "../components/storefront/CartView";
+import { searchCatalog } from "../wix/storefront/catalog";
+import { resolveAndSyncServerMember } from "../wix/members/server-profile";
+import type { ProductSummary } from "../wix/storefront/types";
+
+const serverMember = await resolveAndSyncServerMember(Astro.cookies);
+const initialMember = serverMember ?? undefined;
+
+let recommendations: ProductSummary[] = [];
+try {
+  const catalog = await searchCatalog({ limit: 8 });
+  recommendations = catalog.products;
+} catch {
+  recommendations = [];
+}
+---
+
+<Layout title="Your Cart | KIX" description="Review your Kix sneakers, apply promo codes, and proceed to checkout.">
+  <SiteHeader activePath="/cart" initialMember={initialMember} />
+
+  <main class="cart-page">
+    <CartView client:load recommendations={recommendations} />
+  </main>
+
+  <SiteFooter />
+</Layout>

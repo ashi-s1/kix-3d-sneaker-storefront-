@@ -1,0 +1,15 @@
+---
+import { Swatch as ReactSwatch } from "./react/Swatch";
+
+interface Props {
+  color: string;
+  label: string;
+  selected?: boolean;
+  bordered?: boolean;
+  class?: string;
+}
+
+const { color, label, selected = false, bordered = false, class: className } = Astro.props;
+---
+
+<ReactSwatch color={color} label={label} selected={selected} bordered={bordered} className={className} />

@@ -1,0 +1,11 @@
+---
+import { BrandMark as ReactBrandMark } from "./react/BrandMark";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<ReactBrandMark className={className} />

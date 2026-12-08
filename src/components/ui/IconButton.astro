@@ -1,0 +1,28 @@
+---
+import {
+  IconButton as ReactIconButton,
+  type IconButtonSize,
+  type IconButtonVariant,
+} from "./react/IconButton";
+import type { IconName } from "./react/Icon";
+
+interface Props {
+  icon: IconName;
+  label: string;
+  variant?: IconButtonVariant;
+  size?: IconButtonSize;
+  iconSize?: number;
+  class?: string;
+}
+
+const { icon, label, variant = "outline", size = "default", iconSize, class: className } = Astro.props;
+---
+
+<ReactIconButton
+  icon={icon}
+  label={label}
+  variant={variant}
+  size={size}
+  iconSize={iconSize}
+  className={className}
+/>
