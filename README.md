@@ -6,6 +6,14 @@ Built with **Astro 5**, **React 18**, **React Three Fiber / Three.js**, **Tailwi
 
 ---
 
+## 📸 Screenshots
+
+| Desktop 3D Product Viewer (`1440px`) | Mobile 3D View (`390px`) | Wix CMS `ProductModels` |
+| --- | --- | --- |
+| ![Desktop 3D Product Viewer](docs/screenshots/product-3d-desktop.png) | ![Mobile 3D View](docs/screenshots/product-3d-mobile.png) | ![Wix CMS ProductModels](docs/screenshots/cms-product-models.png) |
+
+---
+
 ## ✨ Why This Project Stands Out
 
 - **Real-Time 3D Sneaker Viewer & Part-by-Part Customizer:** Shoppers can toggle from product photography to an interactive WebGL 3D view powered by **React Three Fiber** and **Three.js** (lazy-loaded behind an `import.meta.env.SSR` guard so `three.js` stays out of the server bundle, with graceful fallback to photos when WebGL is unavailable).
